@@ -1,9 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     <style>
         html {
             scroll-behavior: smooth;
+        }
+        /* Hover effect for all clickable elements */
+        a[href]:hover {
+            color: #43ff64 !important;
+            text-decoration: underline;
+        }
+        button.btn-success:hover,
+        button.btn-success:focus {
+            background: #2563eb !important;
+            color: #fff !important;
+        }
+        #projectTitle:hover {
+            color: #43ff64 !important;
+            border-color: #2563eb !important;
+        }
+        /* For modal close button */
+        #closeModalBtn:hover {
+            color: #2563eb !important;
         }
     </style>
     <meta charset="UTF-8">
@@ -29,7 +48,7 @@
                         <li><strong style="color:#43ff64;">Interests:</strong> Gaming and Travel</li>
                     </ul>
                 </div>
-                <button id="getStartedBtn" style="background:#43ff64; color:#23272a; font-weight:600; font-size:1.1rem; border:none; border-radius:8px; padding:16px 32px; box-shadow:0 4px 24px rgba(67,255,100,0.18); cursor:pointer; transition:background 0.2s;">Let's get started &gt;</button>
+            <button id="getStartedBtn" class="btn btn-success" style="background:#43ff64; color:#23272a; font-weight:600; font-size:1.1rem; border:none; border-radius:8px; padding:16px 32px; box-shadow:0 4px 24px rgba(67,255,100,0.18); cursor:pointer; transition:background 0.2s;">Let's get started &gt;</button>
         <script>
         document.addEventListener('DOMContentLoaded', function() {
             var getStartedBtn = document.getElementById('getStartedBtn');
@@ -59,20 +78,20 @@
                     {
                         title: "Inventory Management System",
                         desc: "A C++ console application for managing product inventory, supporting add, update, and search features.",
-                        img: "Pics/Sample project.jpg",
-                        details: "More detailed information about Inventory Management System goes here. You can include images, text, and even links."
+                        img: "Pics/Inventory Management.jpg",
+                        details: "This project allows users to add, update, and search products in a simple inventory system. It features a user-friendly console interface and supports persistent data storage."
                     },
                     {
                         title: "Class Diagram Implementation",
                         desc: "C++ OOP project demonstrating class relationships and encapsulation.",
-                        img: "Pics/Sample project.jpg",
-                        details: "More detailed information about Class Diagram Implementation goes here. You can include images, text, and even links."
+                        img: "Pics/Class.jpg",
+                        details: "This project showcases object-oriented programming concepts in C++, including abstraction, encapsulation, and inheritance, through a class diagram implementation."
                     },
                     {
-                        title: "Portfolio Website",
-                        desc: "This very site! Built with HTML and CSS, showcasing my work and skills.",
-                        img: "Pics/Sample project.jpg",
-                        details: "More detailed information about Portfolio Website goes here. You can include images, text, and even links."
+                        title: "Student Grade Calculator",
+                        desc: "A C++ program that calculates and displays student grades based on input scores.",
+                        img: "Pics/Grade.jpg",
+                        details: "Student Grade Calculator allows users to enter student scores for assignments, quizzes, and exams, then computes the final grade and displays a summary. Features input validation and supports multiple grading schemes."
                     }
                 ];
                 let currentProject = 0;
@@ -89,7 +108,7 @@
                     html += `<strong id='projectTitle' style='font-size:1.3rem; color:#fff; display:block; text-align:center; margin-bottom:10px; cursor:pointer; border:2px solid #43ff64; border-radius:8px; padding:6px 5px; background:#181a1b;'>${p.title}</strong>`;
                     html += `<span style='color:#fff; font-size:1.05rem; display:block; text-align:center;'>${p.desc}</span>`;
                     html += `</div>`;
-                    html += `<button id='learnMoreBtn'; style='position:absolute; left:50%; transform:translateX(-50%); bottom:24px; background:#43ff64; color:#23272a; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; box-shadow:0 2px 8px rgba(67,255,100,0.12); cursor:pointer;'>Learn More</button>`;
+                    html += `<button id='learnMoreBtn' class='btn btn-success' style='position:absolute; left:50%; transform:translateX(-50%); bottom:24px; background:#43ff64; color:#23272a; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; box-shadow:0 2px 8px rgba(67,255,100,0.12); cursor:pointer;'>Learn More</button>`;
                     html += `</div>`;
                     projectContent.innerHTML = html;
                     // Border color change logic
@@ -123,7 +142,7 @@
                                 <span id='closeModalBtn' style='position:absolute; top:18px; right:18px; font-size:2rem; color:#23272a; cursor:pointer;'>&times;</span>
                                 <h2 id='modalTitle' style='margin-top:0; color:#23272a; font-size:1.5rem; font-weight:700; margin-bottom:18px;'></h2>
                                 <div id='modalDetails' style='color:#23272a; font-size:1.08rem;'></div>
-                                <button id='closeModalBtn2' style='margin-top:28px; background:#6b7280; color:#fff; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; cursor:pointer;'>Close</button>
+                                <button id='closeModalBtn2' class='btn btn-success' style='margin-top:28px; background:#6b7280; color:#fff; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; cursor:pointer;'>Close</button>
                             </div>
                         </div>
                     `;
@@ -183,7 +202,7 @@
                 <input type="email" id="email" name="email" required style="padding:10px 12px; font-size:1.08rem; border-radius:6px; border:1px solid #d1d5db; background:#fff; color:#23272a; margin-bottom:8px;">
                 <label for="message" style="font-size:1.1rem; margin-bottom:6px; color:white;">Message</label>
                 <textarea id="message" name="message" rows="5" style="padding:10px 12px; font-size:1.08rem; border-radius:6px; border:1px solid #d1d5db; background:#fff; color:#23272a; resize:vertical; min-height:100px; margin-bottom:8px;"></textarea>
-                <button type="submit" style="background:#43ff64; color:#23272a; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; box-shadow:0 2px 8px rgba(67,255,100,0.12); cursor:pointer; align-self:flex-start;">Submit</button>
+                <button type="submit" class="btn btn-success" style="background:#43ff64; color:#23272a; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; box-shadow:0 2px 8px rgba(67,255,100,0.12); cursor:pointer; align-self:flex-start;">Submit</button>
             </form>
         </section>
 </html>
