@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <title>Portfolio</title>
+    <body style="background-color:#23272a; color:white;">
+        <nav style="width:100%; background:#181a1b; color:white; display:flex; justify-content:center; align-items:center; padding:0.8rem 0; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+            <ul style="list-style:none; display:flex; gap:2.5rem; margin:0; padding:0;">
+                <li><a href="#about" style="color:white; text-decoration:none; font-weight:600; font-size:1.1rem; transition:color 0.2s;">About Me</a></li>
+                <li><a href="#projects" style="color:white; text-decoration:none; font-weight:600; font-size:1.1rem; transition:color 0.2s;">My Projects</a></li>
+                <li><a href="#contact" style="color:white; text-decoration:none; font-weight:600; font-size:1.1rem; transition:color 0.2s;">Contact Me</a></li>
+            </ul>
+        </nav>
+        <section id="about" style="display:flex; align-items:center; justify-content:space-between; margin:60px auto 40px auto; max-width:900px;">
+            <div style="flex:1; max-width:480px;">
+                <h1 style="font-size:2.8rem; font-weight:700; margin-bottom:18px; margin-top:0;">FRANCIS MEDRANO</h1>
+                <div style="background:#181a1b; border-radius:12px; padding:18px 22px; margin-bottom:24px; color:#d1d5db; box-shadow:0 2px 8px rgba(67,255,100,0.08);">
+                    <h3 style="font-size:1.2rem; font-weight:600; color:#43ff64; margin-top:0; margin-bottom:12px;">Personal Details</h3>
+                    <ul style="list-style:none; padding:0; margin:0; font-size:1.08rem;">
+                        <li><strong style="color:#43ff64;">Age:</strong> 20</li>
+                        <li><strong style="color:#43ff64;">Location:</strong> Lipa City</li>
+                        <li><strong style="color:#43ff64;">Email:</strong> francismedrano@dlsl.edu.ph</li>
+                        <li><strong style="color:#43ff64;">Education:</strong> BS Computer Science</li>
+                        <li><strong style="color:#43ff64;">Interests:</strong> Gaming and Travel</li>
+                    </ul>
+                </div>
+                <button id="getStartedBtn" style="background:#43ff64; color:#23272a; font-weight:600; font-size:1.1rem; border:none; border-radius:8px; padding:16px 32px; box-shadow:0 4px 24px rgba(67,255,100,0.18); cursor:pointer; transition:background 0.2s;">Let's get started &gt;</button>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var getStartedBtn = document.getElementById('getStartedBtn');
+            if (getStartedBtn) {
+                getStartedBtn.onclick = function() {
+                    document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+                };
+            }
+        });
+        </script>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:center; flex:1;">
+                <img src="Pics/My Picture.jpg" alt="My Picture" style="width:320px; height:320px; object-fit:cover; border-radius:50%; box-shadow:0 2px 16px rgba(0,0,0,0.18); background:#222;">
+            </div>
+        </section>
+
+        <section id="projects" style="max-width:900px; margin:40px auto; padding:32px 0; position:relative; border:4px solid #181a1b; border-radius:18px; box-shadow:0 2px 16px rgba(67,255,100,0.10);">
+            <h2 style="font-size:2rem; font-weight:700; padding-left: 50px; margin-bottom:24px;">My Projects</h2>
+            <div id="project-view" style="position:relative; display:flex; align-items:center; justify-content:center; min-height:180px;">
+                <button id="prevProjectBtn" aria-label="Previous project" style="position:absolute; left:75px; top:50%; transform:translateY(-50%); background:#23272a; color:#43ff64; border:none; border-radius:50%; width:48px; height:48px; font-size:2rem; font-weight:bold; cursor:pointer; box-shadow:0 2px 8px rgba(67,255,100,0.12); opacity:0; transition:opacity 0.2s; display:flex; align-items:center; justify-content:center;">&#8592;</button>
+                <div id="project-content" style="width:100%;">
+                </div>
+                <button id="nextProjectBtn" aria-label="Next project" style="position:absolute; right:75px; top:50%; transform:translateY(-50%); background:#23272a; color:#43ff64; border:none; border-radius:50%; width:48px; height:48px; font-size:2rem; font-weight:bold; cursor:pointer; box-shadow:0 2px 8px rgba(67,255,100,0.12); opacity:0; transition:opacity 0.2s; display:flex; align-items:center; justify-content:center;">&#8594;</button>
+            </div>
+            <script>
+                const projects = [
+                    {
+                        title: "Inventory Management System",
+                        desc: "A C++ console application for managing product inventory, supporting add, update, and search features.",
+                        img: "Pics/Sample project.jpg",
+                        details: "More detailed information about Inventory Management System goes here. You can include images, text, and even links."
+                    },
+                    {
+                        title: "Class Diagram Implementation",
+                        desc: "C++ OOP project demonstrating class relationships and encapsulation.",
+                        img: "Pics/Sample project.jpg",
+                        details: "More detailed information about Class Diagram Implementation goes here. You can include images, text, and even links."
+                    },
+                    {
+                        title: "Portfolio Website",
+                        desc: "This very site! Built with HTML and CSS, showcasing my work and skills.",
+                        img: "Pics/Sample project.jpg",
+                        details: "More detailed information about Portfolio Website goes here. You can include images, text, and even links."
+                    }
+                ];
+                let currentProject = 0;
+                const projectContent = document.getElementById('project-content');
+                const nextBtn = document.getElementById('nextProjectBtn');
+                const prevBtn = document.getElementById('prevProjectBtn');
+                function renderProject(idx) {
+                    const p = projects[idx];
+                    let html = `<div id='projectCard' style='background:#23272a; border:4px solid #181a1b; border-radius:16px; box-shadow:0 2px 16px rgba(67,255,100,0.10); width:480px; height:480px; margin:auto; padding:0; display:flex; flex-direction:column; align-items:center; position:relative;'>`;
+                    if (p.img) {
+                        html += `<img src='${p.img}' alt='${p.title}' style='width:480px; height:240px; object-fit:cover; border-top-left-radius:12px; border-top-right-radius:12px;'>`;
+                    }
+                    html += `<div style='padding:18px 18px 0 18px; width:80%; flex:1 1 auto;'>`;
+                    html += `<strong id='projectTitle' style='font-size:1.3rem; color:#fff; display:block; text-align:center; margin-bottom:10px; cursor:pointer; border:2px solid #43ff64; border-radius:8px; padding:6px 5px; background:#181a1b;'>${p.title}</strong>`;
+                    html += `<span style='color:#fff; font-size:1.05rem; display:block; text-align:center;'>${p.desc}</span>`;
+                    html += `</div>`;
+                    html += `<button id='learnMoreBtn'; style='position:absolute; left:50%; transform:translateX(-50%); bottom:24px; background:#43ff64; color:#23272a; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; box-shadow:0 2px 8px rgba(67,255,100,0.12); cursor:pointer;'>Learn More</button>`;
+                    html += `</div>`;
+                    projectContent.innerHTML = html;
+                    // Border color change logic
+                    const borderColors = ['#2563eb', '#43ff64', '#ffb020'];
+                    let colorIndex = 0;
+                    const projectCard = document.getElementById('projectCard');
+                    const projectTitle = document.getElementById('projectTitle');
+                    if (projectTitle && projectCard) {
+                        projectTitle.onclick = function() {
+                            colorIndex = (colorIndex + 1) % borderColors.length;
+                            projectCard.style.borderColor = borderColors[colorIndex];
+                        };
+                    }
+                    // Modal logic
+                    const learnMoreBtn = document.getElementById('learnMoreBtn');
+                    if (learnMoreBtn) {
+                        learnMoreBtn.onclick = function() {
+                            showModal(p.title, p.details);
+                        };
+                    }
+                }
+
+                // Modal HTML
+                if (!document.getElementById('projectModal')) {
+                    const modalDiv = document.createElement('div');
+                    modalDiv.id = 'projectModal';
+                    modalDiv.style.display = 'none';
+                    modalDiv.innerHTML = `
+                        <div id='modalOverlay' style='position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(44,44,44,0.45); z-index:9999; display:flex; align-items:center; justify-content:center;'>
+                            <div style='background:#fff; border-radius:12px; max-width:520px; width:90%; box-shadow:0 2px 24px rgba(0,0,0,0.18); padding:32px 32px 24px 32px; position:relative;'>
+                                <span id='closeModalBtn' style='position:absolute; top:18px; right:18px; font-size:2rem; color:#23272a; cursor:pointer;'>&times;</span>
+                                <h2 id='modalTitle' style='margin-top:0; color:#23272a; font-size:1.5rem; font-weight:700; margin-bottom:18px;'></h2>
+                                <div id='modalDetails' style='color:#23272a; font-size:1.08rem;'></div>
+                                <button id='closeModalBtn2' style='margin-top:28px; background:#6b7280; color:#fff; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; cursor:pointer;'>Close</button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(modalDiv);
+                }
+
+                function showModal(title, details) {
+                    const modal = document.getElementById('projectModal');
+                    modal.style.display = 'block';
+                    document.getElementById('modalTitle').textContent = title + ' Details';
+                    document.getElementById('modalDetails').textContent = details;
+                    document.getElementById('closeModalBtn').onclick = closeModal;
+                    document.getElementById('closeModalBtn2').onclick = closeModal;
+                }
+                function closeModal() {
+                    document.getElementById('projectModal').style.display = 'none';
+                }
+                renderProject(currentProject);
+                nextBtn.addEventListener('click', () => {
+                    currentProject = (currentProject + 1) % projects.length;
+                    renderProject(currentProject);
+                });
+                prevBtn.addEventListener('click', () => {
+                    currentProject = (currentProject - 1 + projects.length) % projects.length;
+                    renderProject(currentProject);
+                });
+                const projectView = document.getElementById('project-view');
+                projectView.addEventListener('mouseenter', () => {
+                    nextBtn.style.opacity = 1;
+                    prevBtn.style.opacity = 1;
+                });
+                projectView.addEventListener('mouseleave', () => {
+                    nextBtn.style.opacity = 0;
+                    prevBtn.style.opacity = 0;
+                });
+            </script>
+        </section>
+
+        <section id="contact" style="max-width:900px; margin:40px auto; padding:32px 0;">
+            <h2 style="font-size:2rem; font-weight:700; margin-bottom:24px; text-align:center;">Contact Me</h2>
+            <form id="contactForm" style="max-width:700px; margin:auto; background:none; padding:32px 28px; display:flex; flex-direction:column; gap:22px; border:4px solid #181a1b; border-radius:18px; box-shadow:0 2px 16px rgba(67,255,100,0.10);" autocomplete="off">
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var contactForm = document.getElementById('contactForm');
+                if (contactForm) {
+                    contactForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        alert('Message sent.');
+                        contactForm.reset();
+                    });
+                }
+            });
+            </script>
+                <label for="name" style="font-size:1.1rem; margin-bottom:6px; color:white;">Name</label>
+                <input type="text" id="name" name="name" required style="padding:10px 12px; font-size:1.08rem; border-radius:6px; border:1px solid #d1d5db; background:#fff; color:#23272a; margin-bottom:8px;">
+                <label for="email" style="font-size:1.1rem; margin-bottom:6px; color:white;">Email address</label>
+                <input type="email" id="email" name="email" required style="padding:10px 12px; font-size:1.08rem; border-radius:6px; border:1px solid #d1d5db; background:#fff; color:#23272a; margin-bottom:8px;">
+                <label for="message" style="font-size:1.1rem; margin-bottom:6px; color:white;">Message</label>
+                <textarea id="message" name="message" rows="5" style="padding:10px 12px; font-size:1.08rem; border-radius:6px; border:1px solid #d1d5db; background:#fff; color:#23272a; resize:vertical; min-height:100px; margin-bottom:8px;"></textarea>
+                <button type="submit" style="background:#43ff64; color:#23272a; font-weight:600; font-size:1rem; border:none; border-radius:8px; padding:10px 24px; box-shadow:0 2px 8px rgba(67,255,100,0.12); cursor:pointer; align-self:flex-start;">Submit</button>
+            </form>
+        </section>
+</html>
